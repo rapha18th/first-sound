@@ -1,0 +1,6 @@
+build/
+evidence/
+data/*
+!data/README.md
+__pycache__/
+*.pyc

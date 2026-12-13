@@ -1,0 +1,101 @@
+{
+  "clips": 3100,
+  "cos_min": 0.9816115498542786,
+  "cos_mean": 0.9986288547515869,
+  "cos_p1": 0.9947851300239563,
+  "cos_p5": 0.9966840744018555,
+  "cos_median": 0.9988478422164917,
+  "cos_worst_file": "bearing/train/section_00_source_train_normal_0336_noAttribute",
+  "machines": {
+    "bearing": {
+      "whiten_knn": {
+        "ort_fp32": {
+          "auc_all": 0.6109,
+          "pauc": 0.5163157894736842,
+          "auc_source": 0.6639999999999999,
+          "auc_target": 0.5576
+        },
+        "nzeve_c_16x8": {
+          "auc_all": 0.617,
+          "pauc": 0.5321052631578947,
+          "auc_source": 0.6608,
+          "auc_target": 0.5668
+        }
+      },
+      "combined": {
+        "ort_fp32": {
+          "auc_all": 0.5784,
+          "pauc": 0.4963157894736842,
+          "auc_source": 0.6264000000000001,
+          "auc_target": 0.518
+        },
+        "nzeve_c_16x8": {
+          "auc_all": 0.5825,
+          "pauc": 0.49842105263157893,
+          "auc_source": 0.6252,
+          "auc_target": 0.5264
+        }
+      }
+    },
+    "fan": {
+      "whiten_knn": {
+        "ort_fp32": {
+          "auc_all": 0.602,
+          "pauc": 0.531578947368421,
+          "auc_source": 0.6116,
+          "auc_target": 0.6168
+        },
+        "nzeve_c_16x8": {
+          "auc_all": 0.6011,
+          "pauc": 0.5294736842105263,
+          "auc_source": 0.6204,
+          "auc_target": 0.6132
+        }
+      },
+      "combined": {
+        "ort_fp32": {
+          "auc_all": 0.5544,
+          "pauc": 0.49,
+          "auc_source": 0.5944,
+          "auc_target": 0.5371999999999999
+        },
+        "nzeve_c_16x8": {
+          "auc_all": 0.5558000000000001,
+          "pauc": 0.48947368421052634,
+          "auc_source": 0.5972,
+          "auc_target": 0.5484
+        }
+      }
+    },
+    "gearbox": {
+      "whiten_knn": {
+        "ort_fp32": {
+          "auc_all": 0.5144,
+          "pauc": 0.51,
+          "auc_source": 0.57,
+          "auc_target": 0.4552
+        },
+        "nzeve_c_16x8": {
+          "auc_all": 0.5095999999999999,
+          "pauc": 0.5036842105263157,
+          "auc_source": 0.5536000000000001,
+          "auc_target": 0.4632
+        }
+      },
+      "combined": {
+        "ort_fp32": {
+          "auc_all": 0.5431,
+          "pauc": 0.5210526315789473,
+          "auc_source": 0.5996,
+          "auc_target": 0.4844
+        },
+        "nzeve_c_16x8": {
+          "auc_all": 0.5409,
+          "pauc": 0.5210526315789473,
+          "auc_source": 0.5948,
+          "auc_target": 0.486
+        }
+      }
+    }
+  }
+}

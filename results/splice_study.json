@@ -1,0 +1,65 @@
+[
+ {
+  "window": "n4 alone",
+  "knn_z": -5.52,
+  "residual_z": -1.81,
+  "score": -1.81,
+  "rms": 0.00229
+ },
+ {
+  "window": "n6 alone",
+  "knn_z": 2.291,
+  "residual_z": 0.51,
+  "score": 2.291,
+  "rms": 0.00323
+ },
+ {
+  "window": "n7 alone",
+  "knn_z": 1.496,
+  "residual_z": -0.209,
+  "score": 1.496,
+  "rms": 0.00264
+ },
+ {
+  "window": "live window: 7.7 s n4 + 2.3 s n6",
+  "knn_z": 3.595,
+  "residual_z": 3.658,
+  "score": 3.658,
+  "rms": 0.00254
+ },
+ {
+  "window": "same, n6 scaled to n4's level",
+  "knn_z": 1.903,
+  "residual_z": 1.824,
+  "score": 1.903,
+  "rms": 0.00223
+ },
+ {
+  "window": "5 s n4 + 5 s n6",
+  "knn_z": 5.311,
+  "residual_z": 4.353,
+  "score": 5.311,
+  "rms": 0.00288
+ },
+ {
+  "window": "control: 7.7 s n5 + 2.3 s n4",
+  "knn_z": -5.425,
+  "residual_z": -0.16,
+  "score": -0.16,
+  "rms": 0.0023
+ },
+ {
+  "window": "control: 7.7 s n7 + 2.3 s n6",
+  "knn_z": 4.457,
+  "residual_z": 0.578,
+  "score": 4.457,
+  "rms": 0.00283
+ },
+ {
+  "window": "control: 7.7 s n6 + 2.3 s n7",
+  "knn_z": 1.805,
+  "residual_z": 0.191,
+  "score": 1.805,
+  "rms": 0.00307
+ }
+]

@@ -1,0 +1,97 @@
+{
+  "enrolled": [
+    "n0_16k.wav",
+    "n1_16k.wav",
+    "n2_16k.wav",
+    "n3_16k.wav",
+    "n4_16k.wav",
+    "n5_16k.wav"
+  ],
+  "rows": [
+    {
+      "clip": "n6_16k.wav",
+      "qnx": "1.952650565",
+      "host_c": "1.952650565",
+      "python": 1.952650565,
+      "abs_c_minus_py": 1.2292167284044808e-10
+    },
+    {
+      "clip": "n7_16k.wav",
+      "qnx": "1.010323573",
+      "host_c": "1.010323573",
+      "python": 1.010323573,
+      "abs_c_minus_py": 3.2450553355545253e-10
+    },
+    {
+      "clip": "a0_16k.wav",
+      "qnx": "-0.123685289",
+      "host_c": "-0.123685289",
+      "python": -0.123685289,
+      "abs_c_minus_py": 3.647498969527874e-12
+    },
+    {
+      "clip": "a1_16k.wav",
+      "qnx": "0.604733671",
+      "host_c": "0.604733671",
+      "python": 0.604733671,
+      "abs_c_minus_py": 1.7137347096962685e-10
+    },
+    {
+      "clip": "a2_16k.wav",
+      "qnx": "4.215859740",
+      "host_c": "4.215859740",
+      "python": 4.21585974,
+      "abs_c_minus_py": 2.6638247163646156e-11
+    },
+    {
+      "clip": "a3_16k.wav",
+      "qnx": "1.469868378",
+      "host_c": "1.469868378",
+      "python": 1.469868378,
+      "abs_c_minus_py": 3.053399755259534e-10
+    },
+    {
+      "clip": "n6_48k.wav",
+      "qnx": "1.004111140",
+      "host_c": "1.004111140",
+      "python": 1.00411114,
+      "abs_c_minus_py": 3.9154679498665246e-10
+    },
+    {
+      "clip": "n7_48k.wav",
+      "qnx": "0.405809681",
+      "host_c": "0.405809681",
+      "python": 0.405809681,
+      "abs_c_minus_py": 3.583477958812864e-11
+    },
+    {
+      "clip": "a0_48k.wav",
+      "qnx": "0.111171947",
+      "host_c": "0.111171947",
+      "python": 0.111171947,
+      "abs_c_minus_py": 1.1789377807325252e-10
+    },
+    {
+      "clip": "a1_48k.wav",
+      "qnx": "1.950526737",
+      "host_c": "1.950526737",
+      "python": 1.950526737,
+      "abs_c_minus_py": 2.0566193192905757e-10
+    },
+    {
+      "clip": "x0_whine_16k.wav",
+      "qnx": "31.205787794",
+      "host_c": "31.205787794",
+      "python": 31.205787794,
+      "abs_c_minus_py": 4.360138916581491e-10
+    }
+  ],
+  "checks": {
+    "every clip scored on QNX": true,
+    "QNX output identical to host C, byte for byte": true,
+    "|C - Python| < 1e-6 for every clip (16 kHz, 48 kHz, whine)": true,
+    "the gross anomaly (whine) scores above every normal clip": true
+  },
+  "pass": true,
+  "qnx_stderr": ""
+}

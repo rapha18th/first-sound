@@ -1,0 +1,17 @@
+PASS  nonblock: a blocking read returns the first line
+PASS  nonblock: a fresh O_NONBLOCK reader gets the current line at once
+PASS  nonblock: its next read, with nothing new, gives EAGAIN
+PASS  unblock: parked read returned Interrupted function call after 1.00 s
+PASS  commands: unknown command gives EINVAL
+PASS  commands: 200-byte command gives EINVAL
+PASS  commands: "enrolling" gives EINVAL (no prefix match)
+PASS  commands: trailing field gives EINVAL
+PASS  commands: non-integer count gives EINVAL
+PASS  commands: count with trailing junk gives EINVAL
+PASS  commands: zero count gives EINVAL
+PASS  commands: empty write does not crash
+PASS  commands: "enrol probe 4" accepted
+PASS  commands: "reset" accepted
+PASS  busy: the 65th parked reader got Resource busy
+PASS  busy: after the 64 are killed, a new reader parks and returns Interrupted function call after 1.00 s
+NZEVE PROBE: ALL PASS

@@ -1,0 +1,7 @@
+seq=9 machine=quiet score=0.00 state=enrol-degenerate enrolled=4 at=936960
+seq=10 machine=quiet score=0.00 state=enrol-degenerate enrolled=4 at=963072
+seq=11 machine=quiet score=0.00 state=enrol-degenerate enrolled=4 at=991744
+seq=12 machine=quiet score=0.00 state=enrol-degenerate enrolled=4 at=1018368
+seq=13 machine=quiet score=0.00 state=enrol-degenerate enrolled=4 at=1037824
+exit 0
+CHECK PASS: degenerate path ends cleanly
