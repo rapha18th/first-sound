@@ -12,6 +12,12 @@ seq=19 machine=bearing score=2.44 state=healthy enrolled=6 at=1434624
 seq=48 machine=bearing score=37.67 state=abnormal enrolled=6 at=2457600
 ```
 
+## How it fits together
+
+![First Sound on QNX 8.0: io-vsnd and nzeved as processes on the Neutrino software bus, io-vsnd driving QEMU's virtio-sound-pci](docs/architecture.svg)
+
+Both programs are ordinary QNX processes on the microkernel's message-passing bus. `io-vsnd` owns the virtio-sound device: DMA buffers in named physical shared memory, an INTx interrupt thread, and four virtqueues. Any program reaches it with `read()` and `write()` on `/dev/vsnd`. `nzeved` is one such program: it reads `pcm0c`, scores each 10 s window, and serves the result at `/dev/nzeve`.
+
 ## What is in the box
 
 | Path | What it is |
