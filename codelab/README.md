@@ -18,9 +18,12 @@ Every step points at the real code in this repository and at the bug that step i
 
 ```
 source ~/qnx800/qnxsdp-env.sh
-bash tools/mkvm.sh        # mkqnximage --type=qemu --arch=x86_64
+make TARGET=x86_64        # builds io-vsnd, vsnd-tone, nzeved and the tests into build/x86_64
+bash tools/mkvm.sh        # mkqnximage --type=qemu --arch=x86_64, with those binaries in /system/bin
 bash tools/vm_boot.sh     # adds: -audiodev pa,id=snd0 -device virtio-sound-pci,audiodev=snd0,streams=2
 ```
+
+Log in with `ssh -p 2222 root@localhost` (the key `mkvm.sh` installed), or run one command with `bash tools/vm_ssh.sh 'command'`.
 
 On the guest, the PCI bus has a device with vendor `1af4` and device `1059`. That is virtio-sound. Nothing in the stock QNX 8.0 QEMU image claims it.
 
