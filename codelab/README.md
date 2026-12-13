@@ -50,15 +50,17 @@ Look up the physical address with `mem_offset64` and hand it to the device.
 
 ## Step 4. Interrupts: never lose one
 
-`driver/vsnd.c` attaches with `InterruptAttachEvent` and services the line in a thread at `SCHED_FIFO` priority 21. virtio-pci INTx is level-triggered, and reading the ISR register acknowledges it.
+`driver/vsnd.c` attaches with `InterruptAttachEvent` and services the line in a thread at `SCHED_FIFO` priority 21. Reading the virtio ISR register acknowledges the interrupt and drops the line.
 
-The order matters:
+PCI INTx is level-triggered by spec, but in this QEMU x86 guest it behaves as edge-triggered: an assertion while the interrupt is masked is lost, and no new edge comes until the ISR is read. One order is safe for both. On each wakeup:
 
-1. Unmask.
-2. Read the ISR.
-3. Drain every used ring until nothing is left.
+1. Read the ISR and drain every used ring until the ISR reads clear.
+2. Unmask, and only after a real interrupt.
+3. Read the ISR and drain once more.
 
-> **Bugs 3, 12 and 15.** The interrupt was lost at attach (clear the ISR before and after), lost at runtime (read the ISR before unmasking and you miss an edge that lands in between), and could storm (unmask only after a real interrupt). The driver runs a self-test at start that proves one interrupt arrives, and keeps a 50 ms backstop timer.
+Reading before the unmask keeps a level-triggered line from firing again at once. The second read catches anything an edge-triggered line raised in between. Anything after that last read wakes the thread again.
+
+> **Bugs 3, 12 and 15.** The interrupt was lost at attach (clear the ISR before and after), lost at runtime (an assertion landed while the line was masked), and could storm (an unmask before the line was low). The driver runs a self-test at start that proves one interrupt arrives, and keeps a 50 ms backstop timer.
 
 ## Step 5. Talk to the device: PCM control
 
@@ -66,7 +68,7 @@ Control requests go on queue 0 as a request and a response buffer. You need `PCM
 
 > **Bug 2.** The reply struct was padded to 8 bytes by the compiler, so every stream field was read 4 bytes late. Parse replies from a byte buffer at fixed offsets and add a static size assert.
 
-QEMU 8.2 answers `PCM_INFO` with a shorter used length than the spec's struct size. Trust the fields, not the length.
+QEMU 8.2 answers `PCM_INFO` with a shorter used length than the spec's struct size. Validate the fields one by one and ignore the length.
 
 ## Step 6. Playback
 
